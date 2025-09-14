@@ -1,0 +1,94 @@
+<html>
+<head>
+<title> Days Left App </title>
+<style>
+* { font-size: 40px; text-align:center; margin:auto;}
+body { background-color: lightblue; }
+h1 { background-color:black; color:white; padding:10px;}
+</style>
+ 
+<script>
+function show(event)
+{
+    event.preventDefault();
+ 
+    let dob = document.getElementById("dob");
+    let msg = document.getElementById("msg");
+
+    if (dob.value.trim() === "") {
+        alert("Please enter a date in yyyy-MM-dd format");
+        dob.focus();
+        msg.innerHTML = "";
+        return;
+    }
+
+    let data = dob.value.split("-");
+    if (data.length !== 3) {
+        alert("Invalid format. Use yyyy-MM-dd");
+        msg.innerHTML = "";
+        dob.focus();
+        return;
+    }
+
+    let year = parseInt(data[0]);
+    let month = parseInt(data[1]);
+    let day = parseInt(data[2]);
+
+   
+    if ((year < 1900) || (year > 2100)) {
+        alert("Invalid year");
+        msg.innerHTML = "";
+        dob.focus();
+        return;
+    }
+ 
+    if ((month < 1) || (month > 12)) {
+        alert("Invalid month");
+        msg.innerHTML = "";
+        dob.focus();
+        return;
+    }
+ 
+    if ((day < 1) || (day > 31)) {
+        alert("Invalid day");
+        msg.innerHTML = "";
+        dob.focus();
+        return;
+    }
+
+    
+    let targetDate = new Date(year, month - 1, day);
+    let today = new Date();
+
+   
+    targetDate.setHours(0,0,0,0);
+    today.setHours(0,0,0,0);
+
+    
+    if (targetDate < today) {
+        alert("The entered date is in the past. Please enter a future date.");
+        msg.innerHTML = "";
+        dob.focus();
+        return;
+    }
+
+   
+    let diffMs = targetDate - today;
+    let diffDays = diffMs / (1000 * 60 * 60 * 24);
+
+    msg.innerHTML = "Days left: " + diffDays + " days";
+}
+</script>
+</head>
+<body>
+<br/>
+<h1> Days Left App </h1>
+<br/>
+<form onsubmit="show(event)">
+<input type="text" id="dob" placeholder="Enter Date (yyyy-MM-dd) "/>
+<br/><br/>
+<input type="submit" />
+</form>
+<h2 id="msg"></h2>
+</body>
+</html>
